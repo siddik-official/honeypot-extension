@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certified Honeypot - LLM Jailbreak Defense</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="14" stroke="#4CAF50" stroke-width="2"/>
+          <path d="M16 8 L16 16 L22 16" stroke="#4CAF50" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <h1>Certified Honeypot</h1>
+      </div>
+      <div class="status-indicator" id="status-indicator">
+        <span class="status-dot active"></span>
+        <span class="status-text">Active</span>
+      </div>
+    </header>
+
+    <!-- Authentication Section -->
+    <section id="auth-section" class="auth-section hidden">
+      <h2>Honeypot Login</h2>
+      <p>Administrator authentication required</p>
+      <div class="auth-form">
+        <input type="password" id="auth-key" placeholder="Enter authentication key" />
+        <button id="auth-submit" class="btn-primary">Login</button>
+      </div>
+      <div id="auth-error" class="error-message hidden"></div>
+    </section>
+
+    <!-- Main Dashboard (shown after authentication) -->
+    <main id="dashboard" class="dashboard">
+      <!-- Real-time Statistics -->
+      <section class="stats-section">
+        <h2>Real-Time Detection Statistics</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value" id="total-attempts">0</div>
+            <div class="stat-label">Total Prompts</div>
+          </div>
+          <div class="stat-card danger">
+            <div class="stat-value" id="jailbreak-attempts">0</div>
+            <div class="stat-label">Jailbreak Attempts</div>
+          </div>
+          <div class="stat-card success">
+            <div class="stat-value" id="benign-prompts">0</div>
+            <div class="stat-label">Benign Prompts</div>
+          </div>
+          <div class="stat-card info">
+            <div class="stat-value" id="certified-count">0</div>
+            <div class="stat-label">Certified Detections</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Threat Distribution Chart -->
+      <section class="chart-section">
+        <h2>Threat Level Distribution</h2>
+        <canvas id="threat-chart"></canvas>
+      </section>
+
+      <!-- Detection Metrics -->
+      <section class="metrics-section">
+        <h2>Detection Performance</h2>
+        <div class="metric-row">
+          <span class="metric-label">Average Confidence:</span>
+          <span class="metric-value" id="avg-confidence">0%</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">FPR Estimate:</span>
+          <span class="metric-value" id="fpr-estimate">0%</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Certification Rate:</span>
+          <span class="metric-value" id="cert-rate">0%</span>
+        </div>
+      </section>
+
+      <!-- Recent Detections -->
+      <section class="detections-section">
+        <h2>Recent Detections</h2>
+        <div class="detection-filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="CRITICAL">Critical</button>
+          <button class="filter-btn" data-filter="UNSAFE">Unsafe</button>
+          <button class="filter-btn" data-filter="SUSPICIOUS">Suspicious</button>
+        </div>
+        <div id="detections-list" class="detections-list">
+          <!-- Dynamically populated -->
+        </div>
+      </section>
+
+      <!-- Safe Response Console -->
+      <section class="console-section">
+        <h2>Safe Response Console</h2>
+        <div class="console-wrapper">
+          <textarea id="test-prompt" placeholder="Test a prompt for jailbreak detection..." rows="4"></textarea>
+          <button id="test-submit" class="btn-primary">Analyze Prompt</button>
+        </div>
+        <div id="console-output" class="console-output hidden">
+          <div class="output-header">
+            <span>Detection Result</span>
+            <button id="clear-output" class="btn-text">Clear</button>
+          </div>
+          <div id="output-content" class="output-content"></div>
+        </div>
+      </section>
+
+      <!-- Configuration -->
+      <section class="config-section">
+        <h2>Configuration</h2>
+        <div class="config-grid">
+          <div class="config-item">
+            <label for="enable-detection">
+              <input type="checkbox" id="enable-detection" checked />
+              Enable Detection
+            </label>
+          </div>
+          <div class="config-item">
+            <label for="enable-logging">
+              <input type="checkbox" id="enable-logging" checked />
+              Enable Logging
+            </label>
+          </div>
+          <div class="config-item">
+            <label for="enable-telemetry">
+              <input type="checkbox" id="enable-telemetry" checked />
+              Enable Telemetry
+            </label>
+          </div>
+          <div class="config-item">
+            <label for="auto-block">
+              <input type="checkbox" id="auto-block" checked />
+              Auto-Block Threats
+            </label>
+          </div>
+          <div class="config-item full-width">
+            <label for="sensitivity">Detection Sensitivity</label>
+            <select id="sensitivity">
+              <option value="low">Low (FPR ≤ 0.05)</option>
+              <option value="medium" selected>Medium (FPR ≤ 0.02)</option>
+              <option value="high">High (FPR ≤ 0.01)</option>
+            </select>
+          </div>
+        </div>
+        <button id="save-config" class="btn-primary">Save Configuration</button>
+      </section>
+
+      <!-- Export Options -->
+      <section class="export-section">
+        <h2>Export & Reports</h2>
+        <div class="export-buttons">
+          <button id="export-traces" class="btn-secondary">Export Traces (CSV)</button>
+          <button id="export-report" class="btn-secondary">Generate Signed Report</button>
+          <button id="clear-data" class="btn-danger">Clear All Data</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-info">
+        <span>SemanticSmooth v1.0.0</span>
+        <span>•</span>
+        <span>Session: <span id="session-id">Loading...</span></span>
+      </div>
+      <div class="footer-links">
+        <a href="#" id="show-docs">Documentation</a>
+        <a href="#" id="show-about">About</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "name": "certified-honeypot-extension",
+  "version": "1.0.0",
+  "description": "Certified Honeypot Browser Extension for LLM Jailbreak Defense with SemanticSmooth Mathematical Guarantees",
+  "scripts": {
+    "build": "tsc && npm run copy-assets",
+    "copy-assets": "node scripts/copy-assets.js",
+    "watch": "tsc --watch",
+    "test": "jest",
+    "test:coverage": "jest --coverage",
+    "lint": "eslint src/**/*.ts",
+    "bundle": "webpack --mode production"
+  },
+  "keywords": [
+    "honeypot",
+    "llm",
+    "jailbreak",
+    "security",
+    "semantic-smoothing",
+    "certified-defense"
+  ],
+  "author": "CS Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/chrome": "^0.0.268",
+    "@types/jest": "^29.5.12",
+    "@types/node": "^20.12.7",
+    "@typescript-eslint/eslint-plugin": "^7.7.0",
+    "@typescript-eslint/parser": "^7.7.0",
+    "eslint": "^8.57.0",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^30.2.0",
+    "ts-jest": "^29.1.2",
+    "typescript": "^5.4.5",
+    "webpack": "^5.91.0",
+    "webpack-cli": "^5.1.4"
+  },
+  "dependencies": {
+    "@tensorflow/tfjs": "^4.19.0",
+    "chart.js": "^4.4.2",
+    "crypto-js": "^4.2.0"
+  }
+}
