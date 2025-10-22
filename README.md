@@ -22,7 +22,7 @@ The **Certified Honeypot Extension** is an enterprise-grade browser extension th
 
 ```powershell
 # Clone or navigate to extension directory
-cd "c:\Users\Md Abu Bakar Siddik\Desktop\CS\honeypot-extension"
+
 
 # Install dependencies
 npm install
@@ -296,7 +296,7 @@ MIT License - See [LICENSE](./LICENSE) file
 - **Quick Reference**: [Quick Lookup](./QUICK_REFERENCE.md)
 - **Complete Explanation**: [Everything Explained](./COMPLETE_EXPLANATION.md)
 - **Issues**: [GitHub Issues](#)
-- **Email**: support@honeypot-extension.com
+- **Email**: official.siddik@gmail.com
 
 ---
 
